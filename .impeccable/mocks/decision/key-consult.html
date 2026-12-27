@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriLens: sample case A, the first question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--plate:#ffffff;--key:#141414;--shade:#e9ecec;--note:#505657;--mark:#b8006b;--report:#ffd400;--face:"Anek Latin";--m:16px;--s:15px;--b:17px;--l:24px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--plate);color:var(--key);font:400 var(--b)/1.42 var(--face);-webkit-font-smoothing:antialiased}
+body{max-width:620px;margin-inline:auto}
+::selection{background:var(--mark);color:var(--plate)}
+:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;text-align:left}
+h1,h2{font-size:var(--l);font-weight:700;font-stretch:77%;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.cap{font-size:var(--s);line-height:1.35;color:var(--note)}
+header{display:flex;justify-content:space-between;align-items:center;height:52px;padding:4px var(--m) 0}
+header b{font-size:var(--l);font-weight:700;font-stretch:84%;letter-spacing:-.02em}
+.case{position:relative}
+.case svg{display:block;width:100%}
+.case figcaption{padding:8px var(--m) 0}
+main>section{padding-inline:var(--m)}
+h1{padding:22px 0 14px}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lead{display:flex;flex-direction:column}
+.shot{position:relative}
+.shot svg{display:block;width:100%}
+.shot p{font-weight:650;font-stretch:82%;line-height:1.2;padding-bottom:4px}
+.shot span{display:block;font-weight:400;font-size:var(--s)}
+.pick{background:var(--mark);color:var(--plate);min-height:72px;padding:11px 12px 7px;line-height:1.2;width:100%}
+.pick b{display:block;font-size:var(--l);font-weight:700;line-height:1.1}
+.pick:hover,.unsure:hover{background:var(--key);color:var(--plate)}
+.unsure{background:var(--mark);color:var(--plate);font-size:var(--l);min-height:52px;width:100%;padding:5px 12px 0;margin-top:8px;font-weight:700}
+.open{padding-top:40px}
+.open h2{padding-bottom:10px}
+.tree{display:grid;grid-template-columns:112px 1fr;gap:12px;margin-left:calc(var(--m)*-1)}
+.tree svg{display:block;width:112px;height:264px}
+ol{list-style:none;padding:0}
+li{height:66px;display:flex;flex-direction:column;justify-content:center;line-height:1.18}
+.name{font-size:21px;font-weight:650;font-stretch:82%;letter-spacing:-.012em}
+.fold{background:none;padding:0 0 0 108px;min-height:44px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.always{padding-top:20px}
+.tel{padding-block:14px;font-weight:700;white-space:nowrap}
+footer{padding:28px var(--m) 24px}
+footer b{color:var(--key);font-weight:650}
+</style>
+</head>
+<body>
+<header><b>AgriLens</b><span>Sample case A</span></header>
+<main>
+<figure class="case">
+  <svg viewBox="120 60 800 414" role="img" aria-label="A hand holding a tomato leaf, green turning yellow, with many small brown spots"><image href="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Septoria_lycopersici_malagutii_leaf_spot_on_tomato_leaf.jpg/1280px-Septoria_lycopersici_malagutii_leaf_spot_on_tomato_leaf.jpg" width="1000" height="523.1"/></svg>
+  <figcaption class="cap">Sample photo: “Septoria leaf spot on tomato leaf”</figcaption>
+</figure>
+<section aria-labelledby="q">
+  <h1 id="q">Look closely at one spot. Can you see rings inside it, like a target?</h1>
+  <div class="key">
+    <div class="lead"><div class="shot">
+      <p><span>Early blight (target spot)</span>Rings inside the spot</p>
+      <svg viewBox="318 270 160 152" role="img" aria-label="One brown spot with rings inside it"><image href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Alternaria_solani_-_leaf_lesions.jpg/1280px-Alternaria_solani_-_leaf_lesions.jpg" width="700" height="700"/><path d="M340 268L398 360" stroke="#fff" stroke-width="2.6"/><circle cx="398" cy="360" r="4" fill="#fff"/></svg>
+      </div>
+      <button class="pick"><b>Yes</b>Rings inside</button></div>
+    <div class="lead"><div class="shot">
+      <p><span>Septoria leaf spot</span>Small, dark-edged spots</p>
+      <svg viewBox="80 270 160 152" role="img" aria-label="Several small brown spots with dark edges"><image href="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Septoria_lycopersici_-_B._Phalan_-_343803521.jpeg/1280px-Septoria_lycopersici_-_B._Phalan_-_343803521.jpeg" width="700" height="700"/><path d="M102 268L116 341" stroke="#141414" stroke-width="2.6"/><circle cx="116" cy="341" r="4"/></svg>
+      </div>
+      <button class="pick"><b>No</b>No rings</button></div>
+  </div>
+  <button class="unsure">Not sure</button>
+</section>
+<section class="open">
+  <h2>Branches still open</h2>
+  <div class="tree">
+    <!-- branches run in from the screen edge; thickness repeats the band word: 44, 18, 6 -->
+    <svg viewBox="0 0 112 264" aria-hidden="true"><path fill="var(--key)" d="M0 11H112V55H0ZM0 90H112V108H0ZM0 156H112V174H0ZM0 228H112V234H0Z"/></svg>
+    <ol>
+      <li><span class="name">1 Early blight (target spot)</span><span>Most likely</span></li>
+      <li><span class="name">2 Septoria leaf spot</span><span>Possible</span></li>
+      <li><span class="name">3 Bacterial spot</span><span>Possible</span></li>
+      <li><span class="name">4 Late blight</span><span>Unlikely</span></li>
+    </ol>
+  </div>
+  <button class="fold">4 more, all unlikely</button>
+  <p class="always">This app cannot rule out a reportable disease. If something looks unusual, call <a class="tel" href="tel:1800084881">1800 084 881</a>.</p>
+</section>
+</main>
+<footer class="cap"><p><b>Design sketch. Sample content. Not a working product.</b></p>
+<p>Photos: “Septoria leaf spot on tomato leaf”, Parthasarathy Seethapathy, Tamil Nadu Agricultural University, Bugwood.org, CC BY 3.0 US. “Alternaria solani, leaf lesions”, Clemson University, USDA Cooperative Extension Slide Series, CC BY 3.0 US. “Septoria lycopersici”, B. Phalan, CC BY 4.0. All via Wikimedia Commons, cropped.</p></footer>
+</body>
+</html>

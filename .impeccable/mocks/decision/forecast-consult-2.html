@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriLens: likely causes after your replies</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap">
+<style>
+:root{
+  --bg:#eef0f3;--surface:#e2e5ea;--paper:#ffffff;--ink:#0b0c0e;--muted:#5d6470;
+  --accent:#1f2de6;--accent-ink:#ffffff;
+  --warn:#ffd400;--warn-ink:#0b0c0e; /* reserved: reporting notice only */
+  --face:"Literata";
+  --small:.875rem;--control:1rem;--body:clamp(1.125rem,1.05rem + .3vw,1.3125rem);
+  --lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--title:1.625rem;
+  --edge:16px;--gap:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 var(--body)/1.6 var(--face);
+  font-variant-numeric:tabular-nums lining-nums}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;border:0;border-radius:0;cursor:pointer;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+.likely :focus-visible,.likely:focus-visible,.fill:focus-visible{outline-color:var(--accent-ink)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:var(--title)}
+ol{list-style:none}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.hit{display:inline-flex;align-items:center;min-height:44px}
+.tel{white-space:nowrap;font-weight:600;padding:12px 0}
+.likely{background:var(--accent);color:var(--accent-ink)}
+.possible{background:var(--paper)}
+.unlikely{background:var(--surface)}
+.nb{white-space:nowrap}
+.moved-up{font-weight:600}
+.fill{background:var(--accent);color:var(--accent-ink);font-weight:500}
+
+.screen{max-width:480px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 var(--edge)}
+.bar a{font-weight:600;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+.bar p{font-size:var(--control)}
+.photo{height:212px;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.4);transform-origin:62% 62%}
+.head{display:flex;justify-content:space-between;align-items:center;padding:6px var(--edge)}
+.head a{font-size:var(--control)}
+.rank{display:grid;gap:var(--gap)}
+.row{display:grid;grid-template-columns:20px 1fr auto 14px;column-gap:8px;align-items:center;
+  min-height:48px;padding:6px var(--edge);line-height:1.3}
+.row .band{font-size:var(--control)}
+.row .was{grid-column:2/4;font-size:var(--control);margin-top:-2px}
+.row svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.75}
+.row .was+svg,.moved svg{grid-row:1;grid-column:4}
+.moved{padding-block:9px}
+details[open]>summary svg{transform:rotate(180deg)}
+.lead{grid-template-columns:20px 1fr 14px;padding-block:14px;row-gap:4px;align-items:baseline}
+.lead .name{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.lead .band{grid-column:2;font-size:var(--body);font-weight:600}
+.lead svg{grid-column:3;grid-row:1}
+.inner{padding:0 var(--edge) 14px 44px;font-size:var(--control)}
+.ask{padding:20px var(--edge) 0}
+.ask h2{font-size:var(--lead);line-height:1.25;letter-spacing:-.01em}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:14px}
+.choice{background:var(--ink);color:var(--paper);font-weight:500}
+.choice:focus-visible{outline-color:var(--paper)}
+.answers button{min-height:64px;font-size:1.25rem}
+.always{padding:20px var(--edge) 0;font-size:var(--control);line-height:1.5}
+footer{padding:28px var(--edge) 24px;font-size:var(--small);line-height:1.5;color:var(--muted)}
+footer p+p{margin-top:6px}
+
+.lead .band{font-weight:400}
+.lead .band b{font-weight:600}
+.back{background:var(--paper);color:var(--ink);padding:14px var(--edge) 16px 44px}
+.back a:focus-visible{outline-color:var(--ink)}
+.back h2{font-size:var(--body);font-weight:600;letter-spacing:0;line-height:1.3}
+.back blockquote{font-size:1.5rem;line-height:1.3;margin:8px 0 10px}
+.back p{font-size:var(--control);line-height:1.45}
+.back .hit{font-size:var(--control);font-weight:600}
+.back .why{font-size:var(--body);margin-bottom:14px}
+.back .fixed{margin-top:4px}
+.do{display:grid;grid-template-columns:1fr auto;gap:20px;padding:20px var(--edge) 0}
+.do button{min-height:56px;font-size:1.125rem}
+.do .again{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="screen">
+<header class="bar"><a class="hit" href="#">AgriLens</a><p>Recorded run</p></header>
+<main>
+<div class="head"><h1>Likely causes</h1><a class="hit" href="forecast-trace.html">How it got here</a></div>
+<ol class="rank">
+<li><details class="likely" open><summary class="row lead"><span>1</span><span class="name">Septoria leaf spot</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg><span class="band"><b>Most likely, was 2nd</b></span></summary>
+<div class="back"><p class="why">You said: no rings in the spots, and dark dots in their centres.</p><h2>The publisher’s own words</h2>
+<blockquote>Approved excerpt appears here, word for word.</blockquote>
+<p>Publisher name · Page title · <span class="nb">Last checked 27 Dec 2026</span></p>
+<a class="hit" href="#">Open the source</a>
+<p class="fixed">AgriLens does not give chemical advice. For a registered product, ask a nursery and follow the label.</p></div></details></li>
+<li><details class="possible"><summary class="row moved"><span>2</span><span>Early blight (target spot)</span><span class="band">Possible</span><span class="was moved-up">was 1st</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg></summary><div class="inner"><p>Was 1st. You said: no rings inside the spots. That reply counts against this cause.</p><p>The publisher’s own words are shown for the cause that leads the answer.</p></div></details></li>
+<li><details class="unlikely"><summary class="row moved"><span>3</span><span>Bacterial spot</span><span class="band">Unlikely</span><span class="was">was possible</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg></summary><div class="inner"><p>Still 3rd. Neither reply bore on this cause. Septoria leaf spot pulled ahead, so this is now unlikely.</p><p>The publisher’s own words are shown for the cause that leads the answer.</p></div></details></li>
+<li><details class="unlikely"><summary class="row moved"><span>4</span><span>Late blight</span><span class="band">Unlikely</span><span class="was">no change</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg></summary><div class="inner"><p>No change. Your replies did not bear on this cause.</p><p>The publisher’s own words are shown for the cause that leads the answer.</p></div></details></li>
+<li><details class="unlikely"><summary class="row"><span></span><span>4 more, all unlikely</span><span></span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg></summary><p class="inner">The names are not part of this sample.</p></details></li>
+</ol>
+<div class="do"><button class="fill">Ask about this result</button><button class="again">Start again</button></div>
+<p class="always">This app cannot rule out a reportable disease. If something looks unusual, call <a class="tel" href="tel:1800084881">1800 084 881</a>.</p>
+</main>
+<footer><p>Design sketch. Sample content. Not a working product.</p></footer>
+</div>
+</body>
+</html>

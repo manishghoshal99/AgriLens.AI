@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriLens: how it got here</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap">
+<style>
+:root{
+  --bg:#eef0f3;--surface:#e2e5ea;--paper:#ffffff;--ink:#0b0c0e;--muted:#5d6470;
+  --accent:#1f2de6;--accent-ink:#ffffff;
+  --warn:#ffd400;--warn-ink:#0b0c0e; /* reserved: reporting notice only */
+  --face:"Literata";
+  --small:.875rem;--control:1rem;--body:clamp(1.125rem,1.05rem + .3vw,1.3125rem);
+  --lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--title:1.625rem;
+  --edge:16px;--gap:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 var(--body)/1.6 var(--face);
+  font-variant-numeric:tabular-nums lining-nums}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;border:0;border-radius:0;cursor:pointer;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+.likely :focus-visible,.likely:focus-visible,.fill:focus-visible{outline-color:var(--accent-ink)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:var(--title)}
+ol{list-style:none}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.hit{display:inline-flex;align-items:center;min-height:44px}
+.tel{white-space:nowrap;font-weight:600;padding:12px 0}
+.likely{background:var(--accent);color:var(--accent-ink)}
+.possible{background:var(--paper)}
+.unlikely{background:var(--surface)}
+.nb{white-space:nowrap}
+.moved-up{font-weight:600}
+.fill{background:var(--accent);color:var(--accent-ink);font-weight:500}
+
+:root{--edge:32px}
+.bar{display:flex;align-items:center;gap:32px;height:56px;padding:0 var(--edge)}
+.bar a:first-child{font-weight:600;font-size:1.375rem;letter-spacing:-.02em;text-decoration:none}
+.bar p{font-size:var(--control)}
+.bar .out{margin-left:auto;font-size:var(--control)}
+.title{padding:12px var(--edge) 20px}
+.title h1{font-size:2rem}
+main{display:grid;grid-template-columns:304px minmax(0,1fr) minmax(0,1fr);column-gap:32px;padding:0 var(--edge)}
+main h2{font-size:1.375rem;line-height:1.2;height:40px}
+.col{display:flex;flex-direction:column}
+.rail,.rank{display:grid;gap:var(--gap);flex:1}
+.rail{grid-auto-rows:1fr}
+.rail a{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:70px;padding:8px 16px;background:var(--surface);text-decoration:none;font-size:var(--control);line-height:1.35}
+.rail b{font-weight:600}
+.rail [aria-current]{background:var(--ink);color:var(--paper)}
+.rail [aria-current]:focus-visible{outline-color:var(--paper)}
+.rank{grid-template-rows:1.6fr 1fr 1fr 1fr .8fr}
+.rank li{display:grid;grid-template-columns:28px 1fr auto;column-gap:8px;align-content:center;align-items:baseline;padding:10px 20px;line-height:1.3;font-size:1.25rem}
+.rank .was{grid-column:2/4;font-size:var(--control)}
+.rank .likely{font-size:1.25rem;row-gap:6px}
+.rank .likely .name{grid-column:2/4;font-size:2rem;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.rank .likely .band{grid-column:2/4}
+.rank .likely .band b{font-weight:600}
+.record{flex:1;display:grid;gap:var(--gap);grid-template-rows:auto auto auto}
+.record section{background:var(--surface);padding:18px 20px 20px}
+.record h3{font-size:1.25rem;font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:10px}
+.record dl{display:grid;grid-template-columns:136px 1fr;gap:10px 16px;font-size:var(--control);line-height:1.45}
+.record dt{color:var(--ink)}
+.record dd{font-weight:500}
+.record li{line-height:1.6}
+.record dd small{display:block;font-size:var(--small);font-weight:400;color:var(--muted)}
+.record .who p{font-size:var(--body);line-height:1.5}
+.foot{display:grid;grid-template-columns:1fr auto;gap:32px;padding:20px var(--edge) 20px;font-size:var(--control);line-height:1.5}
+.foot p:last-child{font-size:var(--small);color:var(--muted);align-self:center}
+@media(max-width:1100px){main{grid-template-columns:1fr;row-gap:32px}.foot{grid-template-columns:1fr;gap:12px}:root{--edge:16px}.title h1{font-size:var(--title)}
+.rank{grid-template-rows:none}.rank li{min-height:64px}.record dl{grid-template-columns:1fr;gap:4px}.record dd{margin-bottom:10px}.rank .likely .name{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="hit" href="#">AgriLens</a><p>Recorded run</p><a class="hit out" href="forecast-consult-2.html">Back to the result</a></header>
+<div class="title"><h1>How it got here</h1></div>
+<main>
+<nav class="col" aria-labelledby="s"><h2 id="s">Steps of this run</h2><ol class="rail"><li><a href="#"><b>Photo checked</b><span>Clear enough</span></a></li><li><a href="#"><b>Looked at the leaf</b><span>8 candidates, 4 shown</span></a></li><li><a href="#"><b>Screened for reportable patterns</b><span>None found</span></a></li><li><a href="#"><b>Chose to ask</b><span>Question 1</span></a></li><li><a href="#"><b>Reply read</b><span>No rings</span></a></li><li><a href="#" aria-current=step><b>Ranking updated</b><span>Order changed</span></a></li><li><a href="#"><b>Chose to ask</b><span>Question 2</span></a></li><li><a href="#"><b>Reply read</b><span>Dark dots</span></a></li><li><a href="#"><b>Ranking updated</b><span>Settled</span></a></li><li><a href="#"><b>Approved guidance looked up</b><span>2 excerpts</span></a></li><li><a href="#"><b>Final check</b><span>Passed</span></a></li><li><a href="#"><b>Result</b><span>Answer</span></a></li></ol></nav>
+<section class="col" aria-labelledby="k"><h2 id="k">Ranking at this step</h2>
+<ol class="rank">
+<li class="likely"><span>1</span><span class="name">Septoria leaf spot</span><span class="band"><b>Most likely, was 2nd</b></span><span class="was">You said: no rings inside the spots.</span></li>
+<li class="possible"><span>2</span><span>Early blight (target spot)</span><span>Possible</span><span class="was moved-up">was 1st</span></li>
+<li class="possible"><span>3</span><span>Bacterial spot</span><span>Possible</span><span class="was">no change</span></li>
+<li class="unlikely"><span>4</span><span>Late blight</span><span>Unlikely</span><span class="was">no change</span></li>
+<li class="unlikely"><span></span><span>4 more, all unlikely</span></li>
+</ol></section>
+<section class="col" aria-labelledby="t"><h2 id="t">Record: Ranking updated</h2>
+<div class="record">
+<section><h3>What went in</h3><dl>
+<dt>Rings in the spot</dt><dd>No<small>One of: Yes, No, Not sure</small></dd>
+<dt>Order before</dt><dd><ol><li>1 Early blight (target spot), Most likely</li><li>2 Septoria leaf spot, Possible</li><li>3 Bacterial spot, Possible</li><li>4 Late blight, Unlikely</li></ol><small>Ordered list, each with its band</small></dd></dl></section>
+<section><h3>What came out</h3><dl>
+<dt>Order after</dt><dd><ol><li>1 Septoria leaf spot, Most likely</li><li>2 Early blight (target spot), Possible</li><li>3 Bacterial spot, Possible</li><li>4 Late blight, Unlikely</li></ol><small>Ordered list, each with its band</small></dd></dl></section>
+<section class="who"><h3>Who decided: code</h3><p>Code applied the reply to the ranking. The reason line is built from the reply, not written by a model.</p></section>
+</div></section>
+</main>
+<div class="foot"><p>This app cannot rule out a reportable disease. If something looks unusual, call <a class="tel" href="tel:1800084881">1800 084 881</a>.</p><p>Design sketch. Sample content. Not a working product.</p></div>
+</body>
+</html>

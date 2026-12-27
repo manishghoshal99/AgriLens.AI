@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriLens: it asks before it answers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plate:#ffffff;   /* coated plate paper */
+  --key:#141414;     /* key black */
+  --shade:#e9ecec;   /* one tone step down */
+  --note:#505657;    /* captions and credits */
+  --mark:#b8006b;    /* working colour: where you act, and what your act changed */
+  --report:#ffd400;  /* reserved for a reporting notice; not used on this screen */
+  --face:"Anek Latin";
+  --m:24px;
+  --s:15px; --b:18px; --l:24px; --h:40px;
+  --row:104px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--plate);color:var(--key);font:400 var(--b)/1.42 var(--face);-webkit-font-smoothing:antialiased}
+::selection{background:var(--mark);color:var(--plate)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;text-align:left}
+h1,h2{font-weight:700;font-stretch:84%;letter-spacing:-.028em;line-height:1;text-wrap:balance}
+h2{font-size:var(--h)}
+ol,dl{list-style:none;padding:0}
+.cap{font-size:var(--s);line-height:1.35;color:var(--note)}
+.cap p,figcaption{max-width:66ch}
+.wrap{padding-inline:var(--m)}
+
+nav{display:flex;align-items:center;gap:32px;height:60px}
+nav b{font-size:var(--l);font-weight:700;font-stretch:84%;letter-spacing:-.02em;margin-right:auto}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.head{display:grid;grid-template-columns:1fr 456px;gap:24px;align-items:end;padding-block:16px 26px}
+h1{font-size:clamp(52px,7.6vw,150px);font-weight:750;line-height:.9;letter-spacing:-.035em;margin-left:-.02em}
+.act{display:inline-flex;align-items:center;min-height:52px;padding:4px 24px 0;margin-top:14px;background:var(--mark);color:var(--plate);font-weight:650;text-decoration:none}
+.act:hover{background:var(--key)}
+
+/* the run */
+.run{display:grid;grid-template-columns:352px minmax(0,1fr);gap:24px}
+.case{display:flex;flex-direction:column;gap:8px}
+.case div{position:relative;flex:1;min-height:300px}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%}
+.case strong{position:absolute;left:0;top:0;background:var(--key);color:var(--plate);padding:10px 16px 6px;font-weight:650;line-height:1.2}
+.case .cap b{display:inline;font:inherit;font-weight:650;letter-spacing:0}
+.q{white-space:nowrap;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr) 340px}
+.lead button{min-height:62px;padding:9px 18px 5px;background:var(--shade);line-height:1.2;width:100%}
+.lead button b{display:block;font-weight:700}
+.lead [aria-pressed=true]{background:var(--mark);color:var(--plate)}
+.lead button:not([aria-pressed=true]):hover{background:var(--key);color:var(--plate)}
+.when{font-size:var(--l);font-weight:400;font-stretch:82%;letter-spacing:-.012em;padding-top:14px;line-height:1.1;height:40px}
+.tree{align-items:start}
+.tree svg{display:block;width:100%;height:calc(var(--row)*4 + 40px)}
+.tree ol li{height:var(--row);display:flex;flex-direction:column;justify-content:center;line-height:1.18}
+.name{font-size:var(--l);font-weight:650;font-stretch:82%;letter-spacing:-.012em}
+.from{text-align:right;padding-right:14px}
+.to{padding-left:14px}
+.to li:first-child .name{font-size:var(--h);font-weight:700;letter-spacing:-.028em;line-height:1}
+.to li:first-child,.to li:first-child .name{color:var(--mark)}
+.to em{font-style:normal;color:var(--note)}
+.to li:first-child em{color:var(--key)}
+.always{display:flex;gap:24px;justify-content:space-between;align-items:baseline;padding-top:6px}
+.tel{padding-block:14px;font-weight:700;white-space:nowrap}
+.fold{background:none;padding:0;min-height:44px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em;white-space:nowrap}
+
+/* the plate */
+.plate{padding-top:120px}
+.plate h2{margin-bottom:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shot{position:relative}
+.shot svg{display:block;width:100%}
+.shot p{position:absolute;background:var(--plate);padding:12px 16px 7px;font-size:var(--l);font-weight:650;font-stretch:82%;line-height:1.1;letter-spacing:-.012em}
+figcaption{padding-top:12px}
+figcaption b{display:block;font-size:var(--l);font-weight:650;font-stretch:82%;color:var(--key);letter-spacing:-.012em}
+
+/* the entry */
+.entry{margin-top:120px;background:var(--shade);padding-block:56px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.entry blockquote{font-size:var(--l);line-height:1.3;margin:20px 0 16px;max-width:30em}
+.src{display:inline-flex;align-items:center;min-height:44px}
+.entry dl{display:grid;grid-template-columns:120px 1fr;row-gap:8px;align-content:start}
+.entry dt{font-weight:700}.entry dd{margin:0}
+.entry .no{margin-top:22px;max-width:34em}
+footer{padding-block:32px 28px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer b{color:var(--key);font-weight:650}
+
+@media (max-width:1180px){
+  .head,.run,.pair,.entry,footer{grid-template-columns:minmax(0,1fr)}
+  .case b{color:var(--key);font-weight:650}
+.q{white-space:normal;font-size:clamp(24px,4.2vw,33px)}
+  .case div{min-height:0;aspect-ratio:16/10;flex:none;overflow:hidden}
+  .case img{height:108%} /* crops the number printed in the photo */
+  .cols{grid-template-columns:1fr;gap:4px}
+  .tree svg{display:none}
+  .from{text-align:left}.from,.to{padding:0}
+  .tree ol li{height:auto;padding-block:8px}
+  .when{font-weight:700;height:auto;padding-block:24px 8px}
+  .pair{gap:32px}
+  .always{display:block}
+  .entry{gap:40px}
+}
+@media (max-width:620px){
+  :root{--m:16px;--h:32px}
+  nav{flex-wrap:wrap;height:auto;gap:0 20px;padding-top:8px}
+  nav b{width:100%}
+  .head{padding-top:20px}
+  .plate,.entry{margin-top:0}.plate{padding-block:72px}
+  .shot p{font-size:18px;padding:9px 12px 5px}
+  .entry dl{grid-template-columns:80px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav aria-label="Main"><b>AgriLens</b><a href="#how">How it works</a><a href="#record">The record</a><a href="#limits">Limits</a></nav>
+</header>
+<main>
+<section class="head wrap">
+  <h1>It asks before it answers.</h1>
+  <div><p>AgriLens looks at a photo of a sick tomato plant, asks what the photo cannot show, then tells you what it most likely is, or who to call. Built for home gardens in Victoria.</p>
+  <a class="act" href="#run">Try a sample case</a></div>
+</section>
+
+<section class="run wrap" id="run" aria-labelledby="q">
+  <figure class="case">
+    <div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Septoria_lycopersici_malagutii_leaf_spot_on_tomato_leaf.jpg/1280px-Septoria_lycopersici_malagutii_leaf_spot_on_tomato_leaf.jpg" alt="A tomato leaf, green turning yellow, with many small brown spots"><strong>Recorded run</strong></div>
+    <figcaption class="cap" style="padding:0">Sample case A. Photo: “Septoria leaf spot on tomato leaf”, P. Seethapathy, CC BY 3.0 US. <b>Design sketch. Sample content. Not a working product.</b></figcaption>
+  </figure>
+  <div>
+    <h2 class="q" id="q">Look closely at one spot. Can you see rings inside it, like a target?</h2>
+    <div class="cols lead">
+      <button aria-pressed="false"><b>Yes</b>Rings: points to early blight</button>
+      <button aria-pressed="true"><b>No</b>No rings: go on</button>
+      <button aria-pressed="false"><b>Not sure</b></button>
+    </div>
+    <div class="cols tree">
+      <div class="from"><h3 class="when">From the photo alone</h3>
+        <ol>
+          <li><span class="name">1 Early blight (target spot)</span><span>Most likely</span></li>
+          <li><span class="name">2 Septoria leaf spot</span><span>Possible</span></li>
+          <li><span class="name">3 Bacterial spot</span><span>Possible</span></li>
+          <li><span class="name">4 Late blight</span><span>Unlikely</span></li>
+        </ol></div>
+      <!-- rows are 104 high after a 40 head: centres 92, 196, 300, 404. Thickness repeats the band word: 60, 26, 8 -->
+      <svg viewBox="0 0 374 456" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="var(--key)" d="M0 400H374V408H0Z"/>
+        <path fill="var(--key)" d="M0 62H80L296 183H374V209H282L62 122H0Z"/>
+        <path fill="var(--key)" d="M0 287H374V313H0Z"/>
+        <path fill="var(--mark)" stroke="var(--plate)" stroke-width="6" paint-order="stroke" d="M60 183L262 62V-5H322V62H379V122H286L72 209H60Z"/>
+        <path fill="var(--key)" d="M0 183H61V209H0Z"/>
+      </svg>
+      <div class="to"><h3 class="when">After the first reply</h3>
+        <ol>
+          <li><span class="name">1 Septoria leaf spot</span><span>Most likely, <em>was 2nd</em></span><em>You said: no rings inside the spots.</em></li>
+          <li><span class="name">2 Early blight (target spot)</span><span>Possible, <em>was 1st</em></span></li>
+          <li><span class="name">3 Bacterial spot</span><span>Possible, <em>no change</em></span></li>
+          <li><span class="name">4 Late blight</span><span>Unlikely, <em>no change</em></span></li>
+        </ol></div>
+    </div>
+    <div class="always"><button class="fold">4 more, all unlikely</button><p>Not settled yet. It asks one more question before it answers.</p><p>This app cannot rule out a reportable disease. If something looks unusual, call <a class="tel" href="tel:1800084881">1800 084 881</a>.</p></div>
+  </div>
+</section>
+
+<section class="plate wrap" id="how">
+  <h2>Two look-alikes, side by side</h2>
+  <div class="pair">
+    <figure><div class="shot">
+      <svg viewBox="210 215 360 250" role="img" aria-label="Close view of one brown leaf spot with rings inside it"><image href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Alternaria_solani_-_leaf_lesions.jpg/1280px-Alternaria_solani_-_leaf_lesions.jpg" width="700" height="700"/><path d="M270 445L394 372" stroke="#fff" stroke-width="2.4"/><circle cx="394" cy="372" r="4" fill="#fff"/></svg>
+      <p style="left:0;bottom:0">Rings inside the spot</p></div>
+      <figcaption class="cap"><b>Early blight (target spot)</b>“Alternaria solani, leaf lesions”, Clemson University, USDA Cooperative Extension Slide Series, CC BY 3.0 US</figcaption></figure>
+    <figure><div class="shot">
+      <svg viewBox="60 245 360 250" role="img" aria-label="Close view of many small brown spots with dark edges and no rings"><image href="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Septoria_lycopersici_-_B._Phalan_-_343803521.jpeg/1280px-Septoria_lycopersici_-_B._Phalan_-_343803521.jpeg" width="700" height="700"/><path d="M112 475L126 375" stroke="#141414" stroke-width="2.4"/><circle cx="126" cy="375" r="4"/></svg>
+      <p style="left:0;bottom:0">Small spots, dark edges</p></div>
+      <figcaption class="cap"><b>Septoria leaf spot</b>“Septoria lycopersici”, B. Phalan, CC BY 4.0</figcaption></figure>
+  </div>
+</section>
+
+<section class="entry wrap" id="limits">
+  <div><h2>The publisher’s own words</h2>
+    <blockquote>Approved excerpt appears here, word for word.</blockquote>
+    <p>Publisher name · Page title · Last checked 27 Dec 2026</p>
+    <p><a class="src" href="#limits">Open the source</a></p></div>
+  <div><dl><dt>Where</dt><dd>Victoria only</dd><dt>Plant</dt><dd>Tomato</dd><dt>Advice</dt><dd>No chemical advice</dd><dt>Your photo</dt><dd>Not kept</dd><dt id="record">The record</dt><dd>No figures yet. Each will carry its count.</dd></dl>
+    <p class="no">AgriLens does not give chemical advice. For a registered product, ask a nursery and follow the label.</p></div>
+</section>
+</main>
+<footer class="wrap cap">
+  <p><b>Design sketch. Sample content. Not a working product.</b></p>
+  <p>Photos: Parthasarathy Seethapathy, Tamil Nadu Agricultural University, Bugwood.org, CC BY 3.0 US. Clemson University, USDA Cooperative Extension Slide Series, CC BY 3.0 US. B. Phalan, CC BY 4.0. All via Wikimedia Commons, cropped.</p>
+</footer>
+</body>
+</html>
